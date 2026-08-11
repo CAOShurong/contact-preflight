@@ -27,15 +27,15 @@ Download a release archive for Windows, Linux, or macOS from [GitHub Releases](h
 Windows PowerShell:
 
 ```powershell
-gh release download v0.1.0 -R CAOShurong/contact-preflight -p '*windows-amd64.zip'
-Expand-Archive .\contact-preflight_v0.1.0_windows_amd64.zip .\contact-preflight
+gh release download v0.1.2 -R CAOShurong/contact-preflight -p '*windows_amd64.zip'
+Expand-Archive .\contact-preflight_v0.1.2_windows_amd64.zip .\contact-preflight
 .\contact-preflight\contact-preflight.exe scan --target icloud .\contacts.vcf
 ```
 
 Linux or macOS with Go installed:
 
 ```bash
-go install github.com/CAOShurong/contact-preflight/cmd/contact-preflight@v0.1.0
+go install github.com/CAOShurong/contact-preflight/cmd/contact-preflight@v0.1.2
 contact-preflight scan --target google contacts.vcf
 ```
 
@@ -130,20 +130,20 @@ After downloading the archive for your platform and `SHA256SUMS`, verify the
 archive's GitHub provenance and its published checksum. For Linux or macOS:
 
 ```bash
-gh attestation verify contact-preflight_v0.1.1_linux_amd64.tar.gz \
+gh attestation verify contact-preflight_v0.1.2_linux_amd64.tar.gz \
   --repo CAOShurong/contact-preflight \
   --signer-workflow CAOShurong/contact-preflight/.github/workflows/release.yml
-grep '  contact-preflight_v0.1.1_linux_amd64.tar.gz$' SHA256SUMS | sha256sum -c -
+grep '  contact-preflight_v0.1.2_linux_amd64.tar.gz$' SHA256SUMS | sha256sum -c -
 ```
 
 For Windows PowerShell:
 
 ```powershell
-gh attestation verify contact-preflight_v0.1.1_windows_amd64.zip `
+gh attestation verify contact-preflight_v0.1.2_windows_amd64.zip `
   --repo CAOShurong/contact-preflight `
   --signer-workflow CAOShurong/contact-preflight/.github/workflows/release.yml
-$expected = (Select-String -Path SHA256SUMS -Pattern '  contact-preflight_v0.1.1_windows_amd64.zip$').Line.Split()[0]
-$actual = (Get-FileHash -Algorithm SHA256 contact-preflight_v0.1.1_windows_amd64.zip).Hash.ToLowerInvariant()
+$expected = (Select-String -Path SHA256SUMS -Pattern '  contact-preflight_v0.1.2_windows_amd64.zip$').Line.Split()[0]
+$actual = (Get-FileHash -Algorithm SHA256 contact-preflight_v0.1.2_windows_amd64.zip).Hash.ToLowerInvariant()
 if ($actual -ne $expected) { throw 'SHA-256 mismatch' }
 ```
 

@@ -25,7 +25,10 @@ jobs:
         shell: pwsh
         run: |
           $version = '${{ github.ref_name }}'.TrimStart('v')
-          if ($version -ne '0.1.0') { throw "tag version $version does not match source version 0.1.0" }
+          $versionOutput = (go run ./cmd/contact-preflight version | Out-String).Trim()
+          if ($versionOutput -notmatch '^contact-preflight ([0-9]+\.[0-9]+\.[0-9]+)$') { throw "invalid source version: $versionOutput" }
+          $sourceVersion = $Matches[1]
+          if ($version -ne $sourceVersion) { throw "tag version $version does not match source version $sourceVersion" }
           go test ./... -count=1
           New-Item -ItemType Directory -Force dist | Out-Null
           $suffix = if ($env:RUNNER_OS -eq 'Windows') { '.exe' } else { '' }
