@@ -126,11 +126,25 @@ Read [SECURITY.md](SECURITY.md) and [the threat model](docs/threat-model.md) bef
 
 Every pull request runs formatting, race-enabled tests, vet, native builds, black-box success/review/failure paths, packaging, and `govulncheck` on Windows, Linux, and macOS where applicable. Tag releases repeat native acceptance, generate archives, a CycloneDX SBOM and `SHA256SUMS`, and request GitHub build-provenance attestations.
 
-After downloading:
+After downloading the archive for your platform and `SHA256SUMS`, verify the
+archive's GitHub provenance and its published checksum. For Linux or macOS:
 
 ```bash
-gh release verify-asset v0.1.0 contact-preflight_v0.1.0_linux_amd64.tar.gz -R CAOShurong/contact-preflight
-sha256sum -c SHA256SUMS
+gh attestation verify contact-preflight_v0.1.1_linux_amd64.tar.gz \
+  --repo CAOShurong/contact-preflight \
+  --signer-workflow CAOShurong/contact-preflight/.github/workflows/release.yml
+grep '  contact-preflight_v0.1.1_linux_amd64.tar.gz$' SHA256SUMS | sha256sum -c -
+```
+
+For Windows PowerShell:
+
+```powershell
+gh attestation verify contact-preflight_v0.1.1_windows_amd64.zip `
+  --repo CAOShurong/contact-preflight `
+  --signer-workflow CAOShurong/contact-preflight/.github/workflows/release.yml
+$expected = (Select-String -Path SHA256SUMS -Pattern '  contact-preflight_v0.1.1_windows_amd64.zip$').Line.Split()[0]
+$actual = (Get-FileHash -Algorithm SHA256 contact-preflight_v0.1.1_windows_amd64.zip).Hash.ToLowerInvariant()
+if ($actual -ne $expected) { throw 'SHA-256 mismatch' }
 ```
 
 Exact validation evidence and the public re-download procedure live in [docs/validation.md](docs/validation.md).

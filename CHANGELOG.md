@@ -4,6 +4,15 @@ All notable changes are documented here. The project follows semantic versioning
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-08-12
+
+### Fixed
+
+- Replaced the release-verification example with the per-asset GitHub
+  attestation command that was exercised against the public release.
+- Made the checksum examples validate one selected platform archive without
+  requiring every release asset to be present locally.
+
 ## [0.1.0] - 2026-08-12
 
 ### Added
@@ -20,5 +29,6 @@ All notable changes are documented here. The project follows semantic versioning
 - No import, conversion, provider login, target-account comparison, or export-completeness claim.
 - vCard 2.1 legacy values are reported but not transcoded.
 
-[Unreleased]: https://github.com/CAOShurong/contact-preflight/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/CAOShurong/contact-preflight/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/CAOShurong/contact-preflight/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/CAOShurong/contact-preflight/releases/tag/v0.1.0
