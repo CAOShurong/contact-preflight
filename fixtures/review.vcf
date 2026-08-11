@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:First Example
+EMAIL:first.shared@example.com
+X-SOURCE-LABEL:legacy-phone
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Second Example
+EMAIL:FIRST.SHARED@example.com
+END:VCARD

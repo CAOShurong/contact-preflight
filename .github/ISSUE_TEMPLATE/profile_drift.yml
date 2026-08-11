@@ -1,0 +1,25 @@
+name: Provider profile drift
+description: Report a documented Google, Apple, or Microsoft importer change.
+title: "[Profile drift]: "
+labels: [documentation]
+body:
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target profile
+      options: [google, icloud, outlook-new, outlook-classic]
+    validations:
+      required: true
+  - type: input
+    id: official_source
+    attributes:
+      label: Official source URL
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed?
+      description: Include the observed date and the exact documented limit or workflow change. Do not include private contacts.
+    validations:
+      required: true

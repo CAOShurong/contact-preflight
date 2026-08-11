@@ -1,0 +1,5 @@
+/dist/
+/contact-preflight
+/contact-preflight.exe
+*.test
+*.out
