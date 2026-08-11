@@ -52,8 +52,8 @@ GitHub Actions are pinned to immutable commit SHAs in workflow source.
 Release completion is not established by a successful workflow alone. From a fresh directory outside the checkout:
 
 1. download the public release archive and `SHA256SUMS` with `gh release download`;
-2. run `gh release verify-asset` where supported;
-3. verify SHA-256 locally;
+2. run `gh attestation verify ASSET --repo CAOShurong/contact-preflight --signer-workflow CAOShurong/contact-preflight/.github/workflows/release.yml`;
+3. compare the selected asset's SHA-256 with its exact line in `SHA256SUMS`;
 4. unpack the archive;
 5. run `version`, the ready fixture, the review fixture, and the `outlook-new` blocked path;
 6. inspect exit codes and confirm default JSON contains no fixture contact values;
